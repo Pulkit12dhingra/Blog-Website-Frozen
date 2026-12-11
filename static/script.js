@@ -1,5 +1,5 @@
 function loadContent(page) {
-    fetch(`/${page}`)  // Calls Flask route dynamically
+    fetch(page)  // Resolve routes relative to the deployed site path
         .then(response => {
             if (!response.ok) {
                 throw new Error(`HTTP error! Status: ${response.status}`);
@@ -14,5 +14,5 @@ function loadContent(page) {
 
 // Load default content when page loads
 window.onload = function() {
-    loadContent('home'); // Loads home.html by default
+    loadContent('home'); // Loads home content by default
 };
